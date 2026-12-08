@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile</title>
+  <style>
+    /* 全体の背景とレイアウト */
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+    }
+
+    /* プロフィールカード */
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+	/* 外枠（シンプルな薄いフチ＋影） */
+.avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #eeeeee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* 内側（スキマなしにする） */
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+}
+
+/* 画像を丸く収める */
+.avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+    /* 名前と肩書き */
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #333333;
+    }
+    .role {
+      margin: 6px 0 20px;
+      font-size: 14px;
+      color: #764ba2;
+      font-weight: bold;
+    }
+
+    /* 自己紹介文 */
+    .bio {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #555555;
+      margin-bottom: 24px;
+      text-align: left;
+      background: #f8f9fa;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    /* 好きなものタグ */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #667eea;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    /* リンクボタン */
+    .btn {
+      display: block;
+      text-decoration: none;
+      background: #333333;
+      color: #ffffff;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: opacity 0.2s;
+    }
+    .btn:active {
+      opacity: 0.7;
+    }
+
+.countdown-box {
+  background: #fdf2f8;
+  border: 1px solid #fbcfe8;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 24px;
+}
+
+.countdown-label {
+  font-size: 12px;
+  color: #db2777;
+  font-weight: bold;
+}
+
+.countdown-days {
+  font-size: 24px;
+  font-weight: bold;
+  color: #be185d;
+  margin: 4px 0;
+}
+
+.countdown-event {
+  font-size: 12px;
+  color: #666666;
+}
+/* ブログセクション全体 */
+/* ===== note風ブログセクション ===== */
+.blog-section {
+  margin-top: 32px;
+  text-align: left;
+  border-top: 1px solid #eeeeee;
+  padding-top: 24px;
+}
+
+.blog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.blog-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #222222;
+}
+
+.blog-count {
+  font-size: 12px;
+  color: #888888;
+}
+
+/* note風 記事カード */
+.note-card {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.note-card:active {
+  transform: scale(0.98);
+  background: #fafafa;
+}
+
+.note-card-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.note-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.note-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.note-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-card-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #222222;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.note-card-excerpt {
+  font-size: 12px;
+  color: #777777;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f3f3f3;
+  font-size: 11px;
+  color: #999999;
+}
+
+/* ===== note記事リーダー（モーダル） ===== */
+.note-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 999;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.note-modal.open {
+  display: block;
+}
+
+.note-modal-nav {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #eeeeee;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note-back-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333333;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.note-article {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+.note-article-cover {
+  width: 100%;
+  height: 140px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fdf2f8, #eef2ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 52px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.note-article-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.note-article-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #111111;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.note-author-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.note-author-bar img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.note-author-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: #333333;
+}
+
+.note-article-date {
+  font-size: 11px;
+  color: #888888;
+}
+
+/* 記事本文のnote風タイポグラフィ */
+.note-article-body {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #222222;
+}
+
+.note-article-body h3 {
+  font-size: 17px;
+  margin: 28px 0 10px;
+  padding-left: 10px;
+  border-left: 4px solid #667eea;
+}
+
+.note-article-body p {
+  margin: 0 0 16px;
+}
+
+.note-article-body blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-left: 3px solid #cccccc;
+  color: #555555;
+  font-size: 14px;
+  border-radius: 0 8px 8px 0;
+}
+
+/* スキボタン */
+.note-like-area {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeeee;
+  text-align: center;
+}
+
+.note-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #555555;
+  cursor: pointer;
+}
+
+.note-like-btn.liked {
+  border-color: #f43f5e;
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+
+  </style>
+</head>
+<body>
+<div class="card">
+<div class="avatar">
+  <div class="avatar-inner">
+    <img src="icon.jog.jpeg" alt="icon.jog.jpeg">
+  </div>
+</div>
+
+    <h1>家にいないくん</h1>
+    <p class="role">超とき宣小泉遥香推し</p>
+
+    <div class="bio">
+      こんにちは。家にいないくん公式サイトです。自己開発でいろいろな機能解放していくのでお楽しみに。
+    </div>
+
+    <div class="tags">
+      <span class="tag">#HTML</span>
+      <span class="tag">#CSS</span>
+      <span class="tag">#とき宣</span>
+      <span class="tag">#小泉遥香</span>
+		<span class="tag">#いぎなり東北産</span>
+    </div>
+
+<div class="countdown-box">
+  <div class="countdown-label">次の現場まで</div>
+  <div id="countdown" class="countdown-days">計算中...</div>
+<div class="countdown-event">12月13日 (sun.)<br>超ときめき♡宣伝部のどきどきクリスマスパーティー</div>
+</div>
+
+    <a href="https://x.com/impress125taro?s=11" class="btn">Xを覗く</a>
+
+<div class="blog-section">
+  <div class="blog-header">
+    <div class="blog-title">家にいないくんのnote</div>
+    <div class="blog-count">2記事</div>
+  </div>
+
+  <!-- 記事1 -->
+  <div class="note-card" onclick="openNote('note1')">
+    <div class="note-card-top">
+      <div class="note-thumb">💻</div>
+      <div class="note-info">
+        <div class="note-card-title">ブログ機能実装</div>
+        <div class="note-card-excerpt">ブログ機能実装した。、</div>
+      </div>
+    </div>
+    <div class="note-card-meta">
+      <span>2026.12.08</span>
+      <span>♡ <span id="card-like-note1">3</span></span>
+    </div>
+  </div>
+
+  <!-- 記事2 -->
+  <div class="note-card" onclick="openNote('note2')">
+    <div class="note-card-top">
+      <div class="note-thumb">🧋</div>
+      <div class="note-info">
+        <div class="note-card-title">ゴンチャ？</div>
+        <div class="note-card-excerpt">気が利くねぇ。</div>
+      </div>
+    </div>
+    <div class="note-card-meta">
+      <span>2026.12.08</span>
+      <span>♡ <span id="card-like-note2">114514</span></span>
+    </div>
+  </div>
+</div>
+
+  <details class="post">
+    <summary>
+      <span class="post-date">2026.12.08</span>
+      ブログ機能開発しました
+    </summary>
+    <div class="post-body">
+      ブログ機能を開設しました。
+    </div>
+  </details>
+
+  <details class="post">
+    <summary>
+      <span class="post-date">2026.12.08</span>
+      ゴンチャ？
+    </summary>
+    <div class="post-body">
+      気が利くねぇ
+    </div>
+  </details>
+</div>
+
+  </div>
+
+<!-- note記事閲覧画面 -->
+<div id="noteModal" class="note-modal">
+  <div class="note-modal-nav">
+    <button class="note-back-btn" onclick="closeNote()">← プロフィールに戻る</button>
+    <span style="font-size:12px; color:#888;">家にいないくんのnote</span>
+  </div>
+  <article class="note-article">
+    <div id="modalCover" class="note-article-cover"></div>
+    <h2 id="modalTitle" class="note-article-title"></h2>
+    <div class="note-author-bar">
+      <img src="icon.jpg" alt="アイコン">
+      <div>
+        <div class="note-author-name">家にいないくん</div>
+        <div id="modalDate" class="note-article-date"></div>
+      </div>
+    </div>
+    <div id="modalBody" class="note-article-body"></div>
+    <div class="note-like-area">
+      <button id="modalLikeBtn" class="note-like-btn" onclick="toggleLike()">
+        ♡ スキ <span id="modalLikeCount">0</span>
+      </button>
+    </div>
+  </article>
+</div>
+
+<script>
+  // ここに目標の現場の日付を入れる
+  const targetDateStr = '2026-12-13';
+  const eventName = '超ときめき♡宣伝部のどきどきクリスマスパーティー';
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const target = new Date(targetDateStr + 'T00:00:00');
+  const diffTime = target - today;
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  const el = document.getElementById('countdown');
+  const eventEl = document.querySelector('.countdown-event');
+  eventEl.textContent = eventName + '（' + targetDateStr + '）';
+
+  if (diffDays > 0) {
+    el.textContent = 'あと ' + diffDays + ' 日！';
+  } else if (diffDays === 0) {
+    el.textContent = '本日開演！！🔥';
+  } else {
+    el.textContent = 'お疲れさまでした！（' + Math.abs(diffDays) + '日経過）';
+  }
+// ===== note記事データ（ここに記事を足していく） =====
+const notesData = {
+  note1: {
+    cover: '💻',
+    title: 'ブログ機能実装',
+    date: '2026.12.08',
+    likes: 0,
+    body: `
+      <p>ブログ機能を実装しました！</p>
+      <h3>ポイント</h3>
+      <p>noteのデザインをパクって高品質っぽくした</p>
+      <blockquote>今後色々なこと書くのでよろしく</blockquote>
+    `
+  },
+  note2: {
+    cover: '🧋',
+    title: 'ゴンチャ？',
+    date: '2026.12.08',
+    likes: 114514,
+    body: `
+      <p>気が利くねぇ。</p>
+      <p>気が利きスギィ‼️</p>
+    `
+  }
+};
+
+let currentNoteId = null;
+
+function openNote(id) {
+  const note = notesData[id];
+  if (!note) return;
+  currentNoteId = id;
+  document.getElementById('modalCover').textContent = note.cover;
+  document.getElementById('modalTitle').textContent = note.title;
+  document.getElementById('modalDate').textContent = note.date;
+  document.getElementById('modalBody').innerHTML = note.body;
+  document.getElementById('modalLikeCount').textContent = note.likes;
+  document.getElementById('noteModal').classList.add('open');
+  document.getElementById('noteModal').scrollTop = 0;
+}
+
+function closeNote() {
+  document.getElementById('noteModal').classList.remove('open');
+}
+
+function toggleLike() {
+  if (!currentNoteId) return;
+  const note = notesData[currentNoteId];
+  const btn = document.getElementById('modalLikeBtn');
+  if (btn.classList.contains('liked')) {
+    note.likes--;
+    btn.classList.remove('liked');
+  } else {
+    note.likes++;
+    btn.classList.add('liked');
+  }
+  document.getElementById('modalLikeCount').textContent = note.likes;
+  document.getElementById('card-like-' + currentNoteId).textContent = note.likes;
+}
+</script>
+
+</body>
+</html>
